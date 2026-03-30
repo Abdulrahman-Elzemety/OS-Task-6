@@ -1,6 +1,7 @@
 #include <iostream>
 #include <dirent.h>
 #include <sys/stat.h>
+#include <fstream>
 using namespace std;
 
 // Define max number of bins and initialize array
@@ -46,6 +47,10 @@ int main() {
     binSize = 1024;      
 
     scan(path);
+
+    ofstream outFile("histogram.csv");
+    outFile << "Bin,Count\n";
+
     cout << "Histogram:\n";
 
     // Loop through bins and print ones with 1+
@@ -55,7 +60,10 @@ int main() {
             int end = start + binSize - 1;
 
             cout << start << " - " << end << " : " << bins[i] << endl;
+            outFile << start << "-" << end << "," << bins[i] << "\n";
         }
     }
+    outFile.close();
+    
     return 0;
 }
